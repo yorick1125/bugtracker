@@ -1,0 +1,23 @@
+<div class="page">
+  <header class="header">
+    <h1>Users</h1>
+    <a routerLink="/register" class="btn btn-primary">Register</a>
+  </header>
+
+  @if (loading) {
+    <p class="loading">Loading...</p>
+  } @else if (error) {
+    <p class="error">{{ error }}</p>
+  } @else if (users.length === 0) {
+    <p class="empty">No users yet. <a routerLink="/register">Register</a> to add one.</p>
+  } @else {
+    <ul class="user-list">
+      @for (user of users; track user.id) {
+        <li class="user-item">
+          <span class="user-id">#{{ user.id }}</span>
+          <span class="user-name">{{ user.username }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

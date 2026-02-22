@@ -1,0 +1,37 @@
+<div class="page">
+  <header class="header">
+    <h1>Register</h1>
+    <a routerLink="/" class="btn btn-secondary">Back to Users</a>
+  </header>
+
+  <form (ngSubmit)="onSubmit()" class="form">
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+    <div class="field">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        type="text"
+        [(ngModel)]="username"
+        name="username"
+        placeholder="Enter username"
+        required
+      />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        placeholder="Enter password"
+        required
+      />
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Creating...' : 'Create User' }}
+    </button>
+  </form>
+</div>
